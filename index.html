@@ -7,11 +7,6 @@
 <meta name="description" content="Ольге 39 лет, рецидив острого лейкоза. Нужно 90 000 000 ₸ на лечение в клинике Acıbadem (Турция).">
 <meta property="og:title" content="Ольге нужна ваша помощь · Ольгаға көмегіңіз керек">
 <meta property="og:description" content="Рецидив лейкоза. Лечение в Турции, Acıbadem. Цель — 90 000 000 ₸.">
-<!-- Meta Pixel: замените PIXEL_ID на ID вашего пикселя -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','PIXEL_ID');fbq('track','PageView');
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -91,12 +86,18 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1507515057861483');
+fbq('init', '3315553071985655');
 fbq('init', '1434019172247106');
+fbq('init', '2401723440572868');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1434019172247106&ev=PageView&noscript=1"
-/></noscript>
+<noscript>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1507515057861483&ev=PageView&noscript=1"/>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3315553071985655&ev=PageView&noscript=1"/>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1434019172247106&ev=PageView&noscript=1"/>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2401723440572868&ev=PageView&noscript=1"/>
+</noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body class="ru">
@@ -251,7 +252,7 @@ src="https://www.facebook.com/tr?id=1434019172247106&ev=PageView&noscript=1"
     <div class="ru">Выписной эпикриз №7882 МЦ ЗКМУ им. Марата Оспанова (Актобе) от 24.09.2026, миелограмма и иммунофенотипирование от 22.09.2026. Диагноз: острый миелобластный лейкоз (C92.0), ранний костно-мозговой рецидив. Документы отправим по запросу в WhatsApp.</div>
     <div class="kz">Марат Оспанов атындағы БҚМУ МО (Ақтөбе) 24.09.2026 жылғы №7882 шығару эпикризі, 22.09.2026 жылғы миелограмма және иммунофенотиптеу. Диагноз: жедел миелобластты лейкоз (C92.0), сүйек кемігінің ерте рецидиві. Құжаттарды WhatsApp арқылы сұрау бойынша жібереміз.</div>
   </div>
-  <a class="btn wa" style="margin-top:14px" href="https://api.whatsapp.com/send?phone=77054733153" id="waBtn" data-contact="WhatsApp">
+  <a class="btn wa" style="margin-top:14px" href="https://api.whatsapp.com/send?phone=77054733153" id="waBtn">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
     <span class="ru">Написать Ольге в WhatsApp</span><span class="kz">Ольгаға WhatsApp-қа жазу</span>
   </a>
@@ -300,12 +301,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   catch(e){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
   b.classList.add('ok'); b.innerHTML = '<span class="ru">Скопировано ✓</span><span class="kz">Көшірілді ✓</span>';
   toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
-  if (window.fbq) fbq('track', 'Lead', {content_name: b.dataset.bank});
 }));
-document.querySelectorAll('[data-contact]').forEach(a => a.addEventListener('click', () => {
-  if (window.fbq) fbq('track', 'Contact', {content_name: a.dataset.contact});
-}));
-document.getElementById('stickyBtn').addEventListener('click', () => { if (window.fbq) fbq('track', 'InitiateCheckout'); });
 
 /* WhatsApp: сразу открываем чат с Ольгой (+7 705 473 31 53) */
 const WA_PHONE = '77054733153';
