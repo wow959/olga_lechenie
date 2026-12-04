@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Помогите Ольге — пересадка костного мозга</title>
 <meta property="og:title" content="Помогите Ольге остаться с дочкой">
-<meta property="og:image" content="/media/hero1.jpg">
+<meta property="og:image" content="media/hero1.jpg">
 <meta name="theme-color" content="#1B1F3B">
-<link rel="preload" as="image" href="/media/hero1.jpg"><link rel="preload" as="image" href="/media/hero2.jpg">
+<link rel="preload" as="image" href="media/hero1.jpg"><link rel="preload" as="image" href="media/hero2.jpg">
 <style>
 :root{--ac:#D6336C;--ac-d:#B01E54;--ac-l:#FDEEF3;--ink:#1B1F3B;--mut:#6B6F85;--line:#E9E7EF;--bg:#F4F2F7;--ok:#15935B;--gold:#F5B841}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -154,13 +154,13 @@ img.miss{visibility:hidden}
 
   <div class="urg">
     <span class="live"><i></i><span data-i="urg">Срочный сбор · лечение в Турции</span></span>
-    <span class="lsw"><a id="lRU" href="/">RU</a><a id="lKZ" href="/kz">KZ</a></span>
+    <span class="lsw"><a id="lRU" href="./">RU</a><a id="lKZ" href="./?lang=kz">KZ</a></span>
   </div>
 
   <div class="hero">
     <div class="pics">
-      <figure><img src="/media/hero1.jpg" alt="Ольга на работе в каске" width="720" height="900"><figcaption data-i="fb">На работе</figcaption></figure>
-      <figure><img src="/media/hero2.jpg" alt="Ольга обнимает дочку" width="720" height="900"><figcaption data-i="fn">С дочкой</figcaption></figure>
+      <figure><img src="media/hero1.jpg" alt="Ольга на работе в каске" width="720" height="900"><figcaption data-i="fb">На работе</figcaption></figure>
+      <figure><img src="media/hero2.jpg" alt="Ольга обнимает дочку" width="720" height="900"><figcaption data-i="fn">С дочкой</figcaption></figure>
     </div>
     <div class="cap">
       <span class="tag" data-i="tag">Рак крови · ОМЛ</span>
@@ -193,7 +193,7 @@ img.miss{visibility:hidden}
   <section class="sec">
     <h2 data-i="ph">Это я сейчас. После 5 курсов химии</h2>
     <div class="vid" style="max-height:70vh">
-      <video id="v2" src="/media/plea.mp4" poster="/media/plea.jpg" muted playsinline loop preload="none"></video>
+      <video id="v2" src="media/plea.mp4" poster="media/plea.jpg" muted playsinline loop preload="none"></video>
       <button class="snd" id="snd2" data-i="snd">🔊 Смотреть со звуком</button>
     </div>
   </section>
@@ -212,7 +212,7 @@ img.miss{visibility:hidden}
   <section class="sec">
     <h2 data-i="vh">«Мы смеялись и думали, что впереди целая жизнь»</h2>
     <div class="vid">
-      <video id="v" src="/media/video.mp4" poster="/media/poster.jpg" muted playsinline loop preload="none"></video>
+      <video id="v" src="media/video.mp4" poster="media/poster.jpg" muted playsinline loop preload="none"></video>
       <button class="snd" id="snd" data-i="snd">🔊 Смотреть со звуком</button>
     </div>
   </section>
@@ -220,10 +220,10 @@ img.miss{visibility:hidden}
   <section class="sec" id="galSec">
     <h2 data-i="gal">Моя жизнь до болезни</h2>
     <div class="gal">
-      <img src="/media/g2.jpg" alt="Ольга с дочкой" loading="lazy" onerror="galFail(this)">
-      <img src="/media/g3.jpg" alt="Ольга с дочкой на празднике" loading="lazy" onerror="galFail(this)">
-      <img src="/media/g4.jpg" alt="Ольга с дочкой на прогулке" loading="lazy" onerror="galFail(this)">
-      <img src="/media/g6.jpg" alt="Ольга на работе под Новый год" loading="lazy" onerror="galFail(this)">
+      <img src="media/g2.jpg" alt="Ольга с дочкой" loading="lazy" onerror="galFail(this)">
+      <img src="media/g3.jpg" alt="Ольга с дочкой на празднике" loading="lazy" onerror="galFail(this)">
+      <img src="media/g4.jpg" alt="Ольга с дочкой на прогулке" loading="lazy" onerror="galFail(this)">
+      <img src="media/g6.jpg" alt="Ольга на работе под Новый год" loading="lazy" onerror="galFail(this)">
     </div>
   </section>
 
@@ -336,7 +336,7 @@ var BANKS = {
 };
 /* ================================================== */
 
-var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
+var LANG = (/\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
@@ -371,7 +371,7 @@ var KZ_BANKS = {
 };
 (function(){
   var q = location.search.replace(/[?&]lang=kz/i,"").replace(/^&/,"?");
-  document.getElementById("lRU").href = "/" + q; document.getElementById("lKZ").href = "/kz" + q;
+  document.getElementById("lRU").href = "./" + q; document.getElementById("lKZ").href = "./" + (q ? q + "&lang=kz" : "?lang=kz");
   document.getElementById(LANG === "kz" ? "lKZ" : "lRU").className = "on";
   if (LANG !== "kz") return;
   document.documentElement.lang = "kk";
