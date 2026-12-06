@@ -146,10 +146,6 @@ img.miss{visibility:hidden}
 </head>
 <body>
 <script>function galFail(i){var g=i.parentNode;i.remove();if(g&&!g.querySelector("img"))document.getElementById("galSec").style.display="none";}</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1434019172247106&ev=PageView&noscript=1" alt=""></noscript>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3315553071985655&ev=PageView&noscript=1" alt=""></noscript>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1507515057861483&ev=PageView&noscript=1" alt=""></noscript>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2401723440572868&ev=PageView&noscript=1" alt=""></noscript>
 <div class="wrap">
 
   <div class="urg">
@@ -296,7 +292,17 @@ img.miss{visibility:hidden}
 /* ======== НАСТРОЙКИ — меняйте только здесь ======== */
 var RAISED     = 14000000;   // собрано, ₸ — ОБНОВИТЕ на актуальную цифру
 var GOAL       = 90000000;   // цель, ₸
-var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868"];   // PageView + Lead (кнопки банков и «Копировать», 1 раз в сутки)
+var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868"];
+/* метка px=ID_пикселя в ссылке рекламы: включается только этот пиксель Meta (метка помнится 7 дней) */
+var PX = (function(){
+  var v = ""; try { v = new URLSearchParams(location.search).get("px") || ""; } catch(e){}
+  if (/^\d{10,20}$/.test(v)) { try { localStorage.setItem("olga_px", JSON.stringify({id: v, t: Date.now()})); } catch(e){} return v; }
+  try { var o = JSON.parse(localStorage.getItem("olga_px") || "null"); if (o && Date.now() - o.t < 7*864e5) return o.id; } catch(e){}
+  return "";
+})();
+if (PX) PIXEL_IDS = [PX];
+/* пиксели работают только на основном домене — с копий *.pages.dev и прочих адресов данные не отправляются */
+if (!/^(www\.)?olgasbor\.help$/i.test(location.hostname)) { PIXEL_IDS = []; }
 var API_URL    = "https://script.google.com/macros/s/AKfycbyFcT2giKDf3Iwaw3UAwlrP57U5G50slcGEiPwFFniqE94CfuXgrkUAMwDcJxzPEzPG/exec";         // ссылка веб-приложения Google Apps Script (…/exec) — включает счётчик, бегущую строку и «Стену добра»
 var COUNT_BASE = 0;          // сколько человек помогли ДО запуска сайта
 var PHONE      = "7054733153";
@@ -336,7 +342,7 @@ var BANKS = {
 };
 /* ================================================== */
 
-var LANG = (/\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
+var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
@@ -446,7 +452,7 @@ function bank(key){
   if (b.btn) { o.style.display = ""; o.textContent = b.btn; o.href = isAndroid ? b.android : b.ios; if (isAndroid) o.removeAttribute("target"); else o.target = "_blank"; }
   else o.style.display = "none";
   show("s1");
-  trackOnce("Lead", {currency:"KZT", value:0, content_name:key});
+  trackOnce("Lead", {content_name:key});
   countOnce(key);
 }
 $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ bank(el.dataset.bank); }); });
@@ -466,7 +472,7 @@ $$(".cp").forEach(function(b){
   b.addEventListener("click", function(){
     copy(b.dataset.copy); toast(L("Скопировано","Көшірілді")); b.textContent = "✓";
     setTimeout(function(){ b.textContent = L("Копировать","Көшіру"); }, 1500);
-    trackOnce("Lead", {currency:"KZT", value:0, content_name:"requisites"});
+    trackOnce("Lead", {content_name:"requisites"});
   });
 });
 
