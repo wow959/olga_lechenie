@@ -301,8 +301,8 @@ var PX = (function(){
   return "";
 })();
 if (PX) PIXEL_IDS = [PX];
-/* пиксели работают только на основном домене — с копий *.pages.dev и прочих адресов данные не отправляются */
-if (!/^(www\.)?olgasbor\.help$/i.test(location.hostname)) { PIXEL_IDS = []; }
+/* пиксели работают только на боевом домене GitHub Pages — с прочих адресов (превью, *.pages.dev) данные не отправляются */
+if (!/^wow959\.github\.io$/i.test(location.hostname)) { PIXEL_IDS = []; }
 var API_URL    = "https://script.google.com/macros/s/AKfycbyFcT2giKDf3Iwaw3UAwlrP57U5G50slcGEiPwFFniqE94CfuXgrkUAMwDcJxzPEzPG/exec";         // ссылка веб-приложения Google Apps Script (…/exec) — включает счётчик, бегущую строку и «Стену добра»
 var COUNT_BASE = 0;          // сколько человек помогли ДО запуска сайта
 var PHONE      = "7054733153";
