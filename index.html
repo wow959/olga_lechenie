@@ -65,6 +65,21 @@ a{color:inherit}
 .banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .bk{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:700;font-size:15px;background:#fff}
 .bk:active{transform:scale(.985)}
+.amt{margin-top:16px}
+.amt-h{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.amt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt-b{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 2px;font-weight:800;font-size:14px;color:#2b2522;cursor:pointer;transition:.12s}
+.amt-b:active{transform:scale(.97)}
+.amt-b.is-on{border-color:var(--ac);background:var(--ac-l);color:var(--ac)}
+.amt-other{grid-column:1 / -1;font-size:14px;font-weight:700}
+.amt-pop{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;font-size:10px;font-weight:800;letter-spacing:.2px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.amt-input{width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;font-weight:700}
+.amt-input:focus{outline:none;border-color:var(--ac)}
+.banks3{grid-template-columns:repeat(3,1fr)}
+.banks3 .bk{font-size:12px;padding:14px 4px;white-space:nowrap}
+.banks3 .bk .klogo{width:18px;height:18px}
+.klogo{width:24px;height:24px;border-radius:7px;flex:none;display:inline-block;object-fit:contain}
+.bk .klogo{width:20px;height:20px;border-radius:6px}
 .dot{width:22px;height:22px;border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
 .dot.k{background:#F14635}.dot.h{background:#00805F}.dot.e{background:#C8102E}
 .sub{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
@@ -175,10 +190,23 @@ img.miss{visibility:hidden}
       <div class="tick-wrap" id="donTick" style="display:none"><div class="tick-track" id="donTrack"></div></div>
     </div>
 
-    <button class="cta js-bank" data-bank="kaspi"><span class="dot">K</span><span data-i="kaspiBtn">Перевести через Kaspi</span></button>
-    <div class="banks">
-      <button class="bk js-bank" data-bank="halyk"><span class="dot h">H</span>Halyk</button>
-      <button class="bk js-bank" data-bank="eurasian"><span class="dot e">E</span><span data-i="eurB">Евразийский</span></button>
+    <div class="amt" id="amtSel">
+      <p class="amt-h" data-i="amtH">Выберите сумму:</p>
+      <div class="amt-row">
+        <button type="button" class="amt-b" data-amt="2000">2 000 ₸</button>
+        <button type="button" class="amt-b is-on" data-amt="5000"><span class="amt-pop" data-i="pop">Популярно</span>5 000 ₸</button>
+        <button type="button" class="amt-b" data-amt="10000">10 000 ₸</button>
+        <button type="button" class="amt-b" data-amt="15000">15 000 ₸</button>
+        <button type="button" class="amt-b amt-other" data-amt="other" data-i="amtOther">Другая сумма</button>
+      </div>
+      <input class="amt-input" id="amtInput" type="number" inputmode="numeric" min="100" step="500" placeholder="Сумма в тенге" style="display:none">
+    </div>
+
+    <a class="cta" id="kaspiPay" href="https://qr.kaspi.kz/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
+    <div class="banks banks3">
+      <button class="bk js-bank" data-bank="kaspi"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="kaspiGoldBtn">Kaspi Gold</span></button>
+      <button class="bk js-bank" data-bank="halyk"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" width="24" height="24" onerror="bankLogoFail(this,'H','dot h')">Halyk</button>
+      <button class="bk js-bank" data-bank="eurasian"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" width="24" height="24" onerror="bankLogoFail(this,'E','dot e')"><span data-i="eurB">Евраз.</span></button>
     </div>
     <p class="sub" data-i="sub">Получатель: <b>Ольга В.</b> · +7 705 473 31 53</p>
     <p class="small" data-i="small">🤍 Любая посильная помощь для меня бесценна · чаще всего переводят <b>2 000 ₸</b></p>
@@ -234,9 +262,9 @@ img.miss{visibility:hidden}
   <section class="sec" id="req">
     <h2 data-i="reqH">Реквизиты</h2>
     <div class="req">
-      <div class="row"><div><div class="k"><span class="dot k">K</span><span data-i="r1">Kaspi Gold · перевод по номеру</span></div><div class="v">+7 705 473 31 53</div></div><button class="cp" data-copy="7054733153" data-i="copy">Копировать</button></div>
-      <div class="row"><div><div class="k"><span class="dot h">H</span><span data-i="r2">Народный банк (Halyk) · карта</span></div><div class="v">4003 0351 3942 8671</div></div><button class="cp" data-copy="4003035139428671" data-i="copy">Копировать</button></div>
-      <div class="row"><div><div class="k"><span class="dot e">E</span><span data-i="r3">Евразийский банк · карта</span></div><div class="v">5336 4200 0263 0568</div></div><button class="cp" data-copy="5336420002630568" data-i="copy">Копировать</button></div>
+      <div class="row"><div><div class="k"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="r1">Kaspi Gold · перевод по номеру</span></div><div class="v">+7 705 473 31 53</div></div><button class="cp" data-copy="7054733153" data-i="copy">Копировать</button></div>
+      <div class="row"><div><div class="k"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" width="24" height="24" onerror="bankLogoFail(this,'H','dot h')"><span data-i="r2">Народный банк (Halyk) · карта</span></div><div class="v">4003 0351 3942 8671</div></div><button class="cp" data-copy="4003035139428671" data-i="copy">Копировать</button></div>
+      <div class="row"><div><div class="k"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" width="24" height="24" onerror="bankLogoFail(this,'E','dot e')"><span data-i="r3">Евразийский банк · карта</span></div><div class="v">5336 4200 0263 0568</div></div><button class="cp" data-copy="5336420002630568" data-i="copy">Копировать</button></div>
       <div class="row"><div><div class="k" data-i="r4">Получатель</div><div class="v" data-i="r4v">Ольга В. — все карты привязаны к номеру +7 705 473 31 53</div></div></div>
     </div>
     <div class="share"><button id="shareBtn" data-i="share">↗ Поделиться сбором с близкими</button></div>
@@ -254,9 +282,9 @@ img.miss{visibility:hidden}
     <div id="s0">
       <h3 data-i="pickH">Выберите ваш банк</h3>
       <div class="pick">
-        <button class="bk js-bank" data-bank="kaspi"><span class="dot k">K</span>Kaspi</button>
-        <button class="bk js-bank" data-bank="halyk"><span class="dot h">H</span>Halyk (Народный)</button>
-        <button class="bk js-bank" data-bank="eurasian"><span class="dot e">E</span><span data-i="eurL">Евразийский банк</span></button>
+        <button class="bk js-bank" data-bank="kaspi"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24">Kaspi</button>
+        <button class="bk js-bank" data-bank="halyk"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" width="24" height="24" onerror="bankLogoFail(this,'H','dot h')">Halyk (Народный)</button>
+        <button class="bk js-bank" data-bank="eurasian"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" width="24" height="24" onerror="bankLogoFail(this,'E','dot e')"><span data-i="eurL">Евразийский банк</span></button>
         <button class="bk js-bank" data-bank="other"><span class="dot" style="background:#6B6F85">₸</span><span data-i="other">Другой банк</span></button>
       </div>
     </div>
@@ -345,12 +373,13 @@ var BANKS = {
 var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
+ amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
  h1:"Менің атым Ольга, 39 жастамын. 12 жасар қызым үшін өмір сүргім келеді",
  lead:"Мен қарапайым әйелмін, анамын. Көп жыл зиянды өндірісте жұмыс істедім, бәрін өзім көтердім — қызым екеуміз ғанамыз. Былтыр жазда анам қайтыс болды, содан кейін менде <b>қан обыры</b> анықталды. Реанимация мен 5 курс химия артта қалды. Қазір Түркиядамын, маған <b>90 млн ₸ тұратын сүйек кемігін ауыстыру</b> қажет. Бұл сома мен үшін көтере алмайтын ауыртпалық — бірақ мен қызым үшін өмір сүруім керек. Сіздерден көмек сұраймын.",
  goal:"<span id=\"goal\">—</span> ₸ ішінен", left:"Қалды: <b id=\"left\">—</b>",
  ppl:"Көмектескендер: <b id=\"pplN\"></b><span id=\"pplT\"></span>",
- kaspiBtn:"Kaspi арқылы аудару", eurB:"Еуразиялық", eurL:"Еуразиялық банк", other:"Басқа банк",
+ kaspiBtn:"Kaspi арқылы аудару", eurB:"Еуразия", eurL:"Еуразиялық банк", other:"Басқа банк",
  sub:"Алушы: <b>Ольга В.</b> · +7 705 473 31 53", small:"🤍 Кез келген көмек мен үшін баға жетпес · көбінесе <b>2 000 ₸</b> аударады",
  boost:"🤲 <b>Өзіңіз және отбасыңыздың әр мүшесі атынан</b> аударыңыз — жұбайыңыз, балаларыңыз, ата-анаңыз үшін. Сіз үшін байқалмайды, ал мен үшін — өмір.",
  ph:"Бұл қазіргі мен. 5 курс химиядан кейін", vh:"«Біз күліп, алда бүкіл өмір бар деп ойладық»", snd:"🔊 Дыбыспен көру", hist:"Маған не болды",
@@ -383,7 +412,7 @@ var KZ_BANKS = {
   document.documentElement.lang = "kk";
   document.title = "Ольгаға көмектесіңіз — сүйек кемігін ауыстыру";
   [].forEach.call(document.querySelectorAll("[data-i]"), function(el){ var t = KZ_TEXT[el.getAttribute("data-i")]; if (t != null) el.innerHTML = t; });
-  var ph = {wName:"Атыңыз", wCity:"Қала", wText:"Ольгаға тілек"};
+  var ph = {wName:"Атыңыз", wCity:"Қала", wText:"Ольгаға тілек", amtInput:"Сома, теңге"};
   for (var id in ph) document.getElementById(id).placeholder = ph[id];
   for (var k in KZ_BANKS) for (var f in KZ_BANKS[k]) BANKS[k][f] = KZ_BANKS[k][f];
 })();
@@ -456,6 +485,26 @@ function bank(key){
   countOnce(key);
 }
 $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ bank(el.dataset.bank); }); });
+/* выбор суммы + Kaspi Pay (Вариант B: ссылка без суммы, сумму вводят в Kaspi) */
+function bankLogoFail(img,letter,cls){ var sp=document.createElement("span"); sp.className=cls; sp.textContent=letter; img.replaceWith(sp); }
+var selAmt = 5000;
+(function(){
+  var input = $("#amtInput");
+  $$(".amt-b").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".amt-b").forEach(function(x){ x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      if (b.dataset.amt === "other") { input.style.display = ""; input.focus(); selAmt = parseInt(input.value,10)||0; }
+      else { input.style.display = "none"; selAmt = parseInt(b.dataset.amt,10); }
+    });
+  });
+  if (input) input.addEventListener("input", function(){ selAmt = parseInt(input.value,10)||0; });
+  var pay = $("#kaspiPay");
+  if (pay) pay.addEventListener("click", function(){
+    trackOnce("Lead", {content_name:"kaspipay"});
+    if (selAmt && selAmt > 0) toast(L("Введите " + fmt(selAmt) + " ₸ в приложении Kaspi", fmt(selAmt) + " ₸ соманы Kaspi қолданбасында енгізіңіз"));
+  });
+})();
 $$(".js-pick").forEach(function(el){ el.addEventListener("click", function(){ show("s0"); }); });
 $("#openApp").addEventListener("click", function(){ if (cur) copy(BANKS[cur].copy); });
 $("#copyAgain").addEventListener("click", function(){ if (cur) { copy(BANKS[cur].copy); toast(L("Скопировано","Көшірілді")); } });
