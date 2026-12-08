@@ -59,7 +59,8 @@ a{color:inherit}
 @keyframes sh{to{background-position:-200% 0}}
 
 /* CTA */
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--ac);color:#fff;font-weight:800;font-size:17px;padding:17px 14px;border-radius:16px;margin-top:14px;box-shadow:0 8px 20px rgba(214,51,108,.35);text-decoration:none}
+.cta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;background:#F14635;color:#fff;font-weight:800;font-size:17px;padding:16px 14px;border-radius:16px;margin-top:14px;box-shadow:0 8px 20px rgba(241,70,53,.32);text-decoration:none}
+.cta .klogo{width:30px;height:30px;background:#fff;padding:4px;border-radius:9px}
 .cta:active{transform:scale(.985);background:var(--ac-d)}
 .cta .dot{background:#fff;color:#F14635}
 .banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -71,6 +72,19 @@ a{color:inherit}
 .amt-b{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 2px;font-weight:800;font-size:14px;color:#2b2522;cursor:pointer;transition:.12s}
 .amt-b:active{transform:scale(.97)}
 .amt-b.is-on{border-color:var(--ac);background:var(--ac-l);color:var(--ac)}
+.feed{margin-top:12px}
+.feed-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.3px;text-transform:uppercase;margin:0 2px 9px}
+.feed-h .live{width:7px;height:7px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 0 rgba(31,164,99,.5);animation:flive 1.8s infinite}
+@keyframes flive{0%{box-shadow:0 0 0 0 rgba(31,164,99,.5)}70%{box-shadow:0 0 0 7px rgba(31,164,99,0)}100%{box-shadow:0 0 0 0 rgba(31,164,99,0)}}
+.stack{position:relative;height:78px;overflow:hidden}
+.note{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #efe9ef;border-radius:14px;padding:8px 12px;min-height:54px;box-shadow:0 5px 16px rgba(40,20,45,.07);will-change:transform,opacity;transform-origin:top center;transform:translateY(-34px);opacity:0;transition:transform .55s cubic-bezier(.25,.9,.3,1),opacity .4s ease}
+.note .ic{width:30px;height:30px;border-radius:9px;flex:none;object-fit:contain;background:#F14635}
+.note .mid{flex:1;min-width:0}
+.note .r1{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--mut)}
+.note .r1 b{color:var(--ink);font-size:12.5px;font-weight:600}
+.note .r1 .t{margin-left:auto;font-size:11px;color:#bcb4c1;white-space:nowrap}
+.note .r2{margin-top:2px;font-size:13px;font-weight:400;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note .amt{color:#1FA463;font-weight:600}
 .amt-other{grid-column:1 / -1;font-size:14px;font-weight:700}
 .amt-pop{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;font-size:10px;font-weight:800;letter-spacing:.2px;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .amt-input{width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;font-weight:700}
@@ -187,7 +201,7 @@ img.miss{visibility:hidden}
       <div class="bar"><i id="bar"></i></div>
       <div class="left"><span data-i="left">Осталось: <b id="left">—</b></span><span id="pct" style="color:var(--mut)"></span></div>
       <div class="ppl" id="ppl" style="display:none"><span class="pulse"></span><span data-i="ppl">Уже помогли <b id="pplN"></b><span id="pplT"></span></span></div>
-      <div class="tick-wrap" id="donTick" style="display:none"><div class="tick-track" id="donTrack"></div></div>
+      <div class="feed" id="donFeed" style="display:none"><div class="feed-h"><span class="live"></span><span data-i="feedH">Поступления</span></div><div class="stack" id="stack"></div></div>
     </div>
 
     <div class="amt" id="amtSel">
@@ -197,9 +211,7 @@ img.miss{visibility:hidden}
         <button type="button" class="amt-b is-on" data-amt="5000"><span class="amt-pop" data-i="pop">Популярно</span>5 000 ₸</button>
         <button type="button" class="amt-b" data-amt="10000">10 000 ₸</button>
         <button type="button" class="amt-b" data-amt="15000">15 000 ₸</button>
-        <button type="button" class="amt-b amt-other" data-amt="other" data-i="amtOther">Другая сумма</button>
       </div>
-      <input class="amt-input" id="amtInput" type="number" inputmode="numeric" min="100" step="500" placeholder="Сумма в тенге" style="display:none">
     </div>
 
     <a class="cta" id="kaspiPay" href="https://qr.kaspi.kz/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
@@ -373,6 +385,7 @@ var BANKS = {
 var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
+ feedH:"Түсімдер",
  amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
  h1:"Менің атым Ольга, 39 жастамын. 12 жасар қызым үшін өмір сүргім келеді",
@@ -554,6 +567,27 @@ function renderWall(){
   if (rest > 0) { m.style.display = ""; m.textContent = L("Показать ещё (осталось " + rest + ")", "Тағы көрсету (қалды " + rest + ")"); }
   else m.style.display = "none";
 }
+var FEED=[], fi=0, feedTimer=null, fnotes=[];
+function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function flayout(){ fnotes.forEach(function(el,idx){ el.style.zIndex=String(100-idx); var ty=idx*7, sc=1-idx*0.05, op=idx===0?1:(idx===1?0.9:(idx===2?0.6:0)); el.style.transform="translateY("+ty+"px) scale("+sc+")"; el.style.opacity=String(op); }); }
+function fadd(){
+  var stack=$("#stack"); if(!stack || !FEED.length){ return; }
+  if(fi>=FEED.length){ shuffle(FEED); fi=0; }
+  var x=FEED[fi++];
+  var el=document.createElement("div"); el.className="note";
+  el.innerHTML='<img class="ic" src="media/kaspi-logo.svg" alt=""><div class="mid"><div class="r1"><b>Kaspi Gold</b><span>'+L("Пополнение","Толықтыру")+'</span><span class="t">'+L("только что","жаңа ғана")+'</span></div><div class="r2"><span class="amt">+'+fmt(x.a||0)+' ₸</span> · '+L("от ","")+esc(x.n||L("Аноним","Аноним"))+'</div></div>';
+  el.style.transition="none"; el.style.transform="translateY(-34px) scale(1)"; el.style.opacity="0";
+  stack.appendChild(el); fnotes.unshift(el);
+  void el.offsetWidth; el.style.transition=""; flayout();
+  if(fnotes.length>4){ var old=fnotes.pop(); old.style.opacity="0"; old.style.transform="translateY(26px) scale(0.84)"; setTimeout(function(){ if(old.parentNode) old.remove(); },500); }
+  feedTimer=setTimeout(fadd, 1000 + Math.random()*800);
+}
+function startFeed(list){
+  FEED=shuffle(list.slice());
+  var f=$("#donFeed"); if(f) f.style.display="";
+  if(feedTimer) return;
+  fi=0; feedTimer=setTimeout(fadd, 400);
+}
 function applyData(d){
   ["#got","#left"].forEach(function(x){ $(x).classList.remove("ld"); });
   renderProgress(d.raised > 0 ? d.raised : RAISED);
@@ -565,12 +599,7 @@ function applyData(d){
     $("#ppl").style.display = "";
   }
   if (d.donations && d.donations.length) {
-    var items = d.donations.filter(function(x){ return x.n || x.a; }).map(function(x){
-      return "<span>🤍 " + esc(x.n || "Аноним") + (x.c ? ", " + esc(x.c) : "") + (x.a ? " — <b>" + fmt(x.a) + " ₸</b>" : "") + (x.t ? " <i>· " + ago(x.t) + "</i>" : "") + "</span>";
-    }).join("");
-    var tr = $("#donTrack"); tr.innerHTML = items + items;
-    tr.style.animationDuration = Math.max(18, d.donations.length * 5) + "s";
-    $("#donTick").style.display = "";
+    startFeed(d.donations.filter(function(x){ return x.n || x.a; }));
   }
   if (d.wishes && d.wishes.length) { WALL = d.wishes; renderWall(); }
 }
