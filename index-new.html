@@ -61,6 +61,7 @@ a{color:inherit}
 /* CTA */
 .cta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;background:#F14635;color:#fff;font-weight:800;font-size:17px;padding:16px 14px;border-radius:16px;margin-top:14px;box-shadow:0 8px 20px rgba(241,70,53,.32);text-decoration:none}
 .cta .klogo{width:30px;height:30px;background:#fff;padding:4px;border-radius:9px}
+.cta-hint{text-align:center;font-size:12.5px;color:var(--mut);margin:8px 10px 0;line-height:1.4}
 .cta:active{transform:scale(.985);background:var(--ac-d)}
 .cta .dot{background:#fff;color:#F14635}
 .banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -214,7 +215,8 @@ img.miss{visibility:hidden}
       </div>
     </div>
 
-    <a class="cta" id="kaspiPay" href="https://qr.kaspi.kz/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
+    <a class="cta" id="kaspiPay" href="https://pay.kaspi.kz/pay/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
+    <p class="cta-hint" data-i="ctaHint">Если ссылка не открывается — переведите по номеру в кнопках ниже</p>
     <div class="banks banks3">
       <button class="bk js-bank" data-bank="kaspi"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="kaspiGoldBtn">Kaspi Gold</span></button>
       <button class="bk js-bank" data-bank="halyk"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" width="24" height="24" onerror="bankLogoFail(this,'H','dot h')">Halyk</button>
@@ -386,6 +388,7 @@ var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
  feedH:"Түсімдер",
+ ctaHint:"Сілтеме ашылмаса — төмендегі батырмалардағы нөмір бойынша аударыңыз",
  amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
  h1:"Менің атым Ольга, 39 жастамын. 12 жасар қызым үшін өмір сүргім келеді",
