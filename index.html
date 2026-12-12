@@ -62,6 +62,8 @@ a{color:inherit}
 .cta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;background:#F14635;color:#fff;font-weight:800;font-size:17px;padding:16px 14px;border-radius:16px;margin-top:14px;box-shadow:0 8px 20px rgba(241,70,53,.32);text-decoration:none}
 .cta .klogo{width:30px;height:30px;background:#fff;padding:4px;border-radius:9px}
 .cta-hint{text-align:center;font-size:12.5px;color:var(--mut);margin:8px 10px 0;line-height:1.4}
+.typ{text-align:center;font-size:13.5px;color:var(--ink);font-weight:600;margin:0 10px 10px}
+.typ b{color:var(--acc,#C0152B)}
 .cta:active{transform:scale(.985);background:var(--ac-d)}
 .cta .dot{background:#fff;color:#F14635}
 .banks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -74,6 +76,22 @@ a{color:inherit}
 .amt-b:active{transform:scale(.97)}
 .amt-b.is-on{border-color:var(--ac);background:var(--ac-l);color:var(--ac)}
 .feed{margin-top:12px}
+.cd{margin-top:14px;background:linear-gradient(135deg,#C0152B,#7a0f1d);border-radius:18px;padding:15px 14px;color:#fff;text-align:center;box-shadow:0 8px 22px rgba(192,21,43,.30)}
+.cd-lbl{font-size:13px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.3}
+.cd-lbl .bl{width:8px;height:8px;border-radius:50%;background:#ffd23f;flex:none;box-shadow:0 0 0 0 rgba(255,210,63,.7);animation:cdbl 1.2s infinite}
+@keyframes cdbl{70%{box-shadow:0 0 0 8px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.cd-row{display:flex;justify-content:center;gap:8px;margin-top:11px}
+.cd .u{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 0;min-width:62px}
+.cd .n{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cd .c{font-size:10px;opacity:.85;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.cd-sub{font-size:12px;opacity:.9;margin-top:9px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.bank{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:.12s;font-family:inherit}
+.bank:active{transform:scale(.98)}
+.bank .ic{width:44px;height:44px;border-radius:13px;margin:0 auto 8px;display:block;object-fit:contain}
+.bank .bic{width:44px;height:44px;border-radius:13px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px}
+.bank .nm{font-weight:800;font-size:15px;color:var(--ink)}
+.bank .me{font-size:12.5px;color:var(--mut);margin-top:2px}
 .feed-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.3px;text-transform:uppercase;margin:0 2px 9px}
 .feed-h .live{width:7px;height:7px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 0 rgba(31,164,99,.5);animation:flive 1.8s infinite}
 @keyframes flive{0%{box-shadow:0 0 0 0 rgba(31,164,99,.5)}70%{box-shadow:0 0 0 7px rgba(31,164,99,0)}100%{box-shadow:0 0 0 0 rgba(31,164,99,0)}}
@@ -202,28 +220,40 @@ img.miss{visibility:hidden}
       <div class="bar"><i id="bar"></i></div>
       <div class="left"><span data-i="left">Осталось: <b id="left">—</b></span><span id="pct" style="color:var(--mut)"></span></div>
       <div class="ppl" id="ppl" style="display:none"><span class="pulse"></span><span data-i="ppl">Уже помогли <b id="pplN"></b><span id="pplT"></span></span></div>
-      <div class="feed" id="donFeed" style="display:none"><div class="feed-h"><span class="live"></span><span data-i="feedH">Поступления</span></div><div class="stack" id="stack"></div></div>
+      <div class="cd">
+        <div class="cd-lbl"><span class="bl"></span><span data-i="cdLbl">До 25 декабря нужно внести оплату за лечение</span></div>
+        <div class="cd-row">
+          <div class="u"><div class="n" id="cdD">00</div><div class="c" data-i="cdDd">дней</div></div>
+          <div class="u"><div class="n" id="cdH">00</div><div class="c" data-i="cdHh">часов</div></div>
+          <div class="u"><div class="n" id="cdM">00</div><div class="c" data-i="cdMm">минут</div></div>
+          <div class="u"><div class="n" id="cdS">00</div><div class="c" data-i="cdSs">секунд</div></div>
+        </div>
+        <div class="cd-sub" data-i="cdSub">Каждый день на счету — помогите успеть</div>
+      </div>
     </div>
 
     <div class="amt" id="amtSel">
       <p class="amt-h" data-i="amtH">Выберите сумму:</p>
       <div class="amt-row">
-        <button type="button" class="amt-b" data-amt="2000">2 000 ₸</button>
-        <button type="button" class="amt-b is-on" data-amt="5000"><span class="amt-pop" data-i="pop">Популярно</span>5 000 ₸</button>
+        <button type="button" class="amt-b is-on" data-amt="2000"><span class="amt-pop" data-i="pop">Популярно</span>2 000 ₸</button>
+        <button type="button" class="amt-b" data-amt="5000">5 000 ₸</button>
         <button type="button" class="amt-b" data-amt="10000">10 000 ₸</button>
         <button type="button" class="amt-b" data-amt="15000">15 000 ₸</button>
       </div>
     </div>
 
+    <p class="typ" data-i="typ">Чаще всего переводят <b>2 000 ₸</b></p>
+
     <a class="cta" id="kaspiPay" href="https://pay.kaspi.kz/pay/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
     <p class="cta-hint" data-i="ctaHint">Если ссылка не открывается — переведите по номеру в кнопках ниже</p>
-    <div class="banks banks3">
-      <button class="bk js-bank" data-bank="kaspi"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="kaspiGoldBtn">Kaspi Gold</span></button>
-      <button class="bk js-bank" data-bank="halyk"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" width="24" height="24" onerror="bankLogoFail(this,'H','dot h')">Halyk</button>
-      <button class="bk js-bank" data-bank="eurasian"><img class="klogo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" width="24" height="24" onerror="bankLogoFail(this,'E','dot e')"><span data-i="eurB">Евраз.</span></button>
+    <div class="cards">
+      <button class="bank js-bank" data-bank="kaspi"><img class="ic" src="media/kaspi-logo.svg" alt="Kaspi"><div class="nm">Kaspi</div><div class="me" data-i="byNum">По номеру</div></button>
+      <button class="bank js-bank" data-bank="halyk_num"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" onerror="cardLogoFail(this,'Н','#00A94F')"><div class="nm">Народный</div><div class="me" data-i="byNum">По номеру</div></button>
+      <button class="bank js-bank" data-bank="halyk"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" onerror="cardLogoFail(this,'Н','#00A94F')"><div class="nm">Народный</div><div class="me" data-i="byCard">По карте</div></button>
+      <button class="bank js-bank" data-bank="eurasian"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" onerror="cardLogoFail(this,'Е','#111')"><div class="nm">Евразийский</div><div class="me" data-i="byCard">По карте</div></button>
     </div>
     <p class="sub" data-i="sub">Получатель: <b>Ольга В.</b> · +7 705 473 31 53</p>
-    <p class="small" data-i="small">🤍 Любая посильная помощь для меня бесценна · чаще всего переводят <b>2 000 ₸</b></p>
+    <p class="small" data-i="small">🤍 Любая посильная помощь для меня бесценна</p>
     <div class="boost" data-i="boost">🤲 Переведите <b>от себя и от каждого в семье</b> — от супруга, детей, родителей. Для вас это незаметно, а для меня — жизнь.</div>
   </div>
 
@@ -367,6 +397,13 @@ var BANKS = {
             "Введите сумму (чаще всего — <b>2 000 ₸</b>) и подтвердите"],
     btn: "", ios: "", android: ""
   },
+  halyk_num: {
+    title: "Номер скопирован", copy: PHONE, show: "+7 705 473 31 53",
+    steps: ["Откройте Halyk (Homebank) → <b>Переводы → По номеру телефона</b>",
+            "Вставьте номер — получатель <b>Ольга В.</b>",
+            "Введите сумму и подтвердите"],
+    btn: "", ios: "", android: ""
+  },
   eurasian: {
     title: "Номер карты Евразийского скопирован", copy: "5336420002630568", show: "5336 4200 0263 0568",
     steps: ["Откройте приложение Евразийского банка → <b>Переводы → На карту</b>",
@@ -387,8 +424,8 @@ var BANKS = {
 var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
- feedH:"Түсімдер",
- ctaHint:"Сілтеме ашылмаса — төмендегі батырмалардағы нөмір бойынша аударыңыз",
+ cdLbl:"25 желтоқсанға дейін емделуге төлем енгізу қажет", cdSub:"Әр күн маңызды — үлгеруге көмектесіңіз", cdDd:"күн", cdHh:"сағат", cdMm:"мин", cdSs:"сек", byNum:"Нөмір бойынша", byCard:"Карта бойынша",
+ ctaHint:"Сілтеме ашылмаса — төмендегі нөмір бойынша аударыңыз",
  amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
  h1:"Менің атым Ольга, 39 жастамын. 12 жасар қызым үшін өмір сүргім келеді",
@@ -396,7 +433,7 @@ var KZ_TEXT = {
  goal:"<span id=\"goal\">—</span> ₸ ішінен", left:"Қалды: <b id=\"left\">—</b>",
  ppl:"Көмектескендер: <b id=\"pplN\"></b><span id=\"pplT\"></span>",
  kaspiBtn:"Kaspi арқылы аудару", eurB:"Еуразия", eurL:"Еуразиялық банк", other:"Басқа банк",
- sub:"Алушы: <b>Ольга В.</b> · +7 705 473 31 53", small:"🤍 Кез келген көмек мен үшін баға жетпес · көбінесе <b>2 000 ₸</b> аударады",
+ sub:"Алушы: <b>Ольга В.</b> · +7 705 473 31 53", small:"🤍 Кез келген көмек мен үшін баға жетпес", typ:"Көбінесе <b>2 000 ₸</b> аударады",
  boost:"🤲 <b>Өзіңіз және отбасыңыздың әр мүшесі атынан</b> аударыңыз — жұбайыңыз, балаларыңыз, ата-анаңыз үшін. Сіз үшін байқалмайды, ал мен үшін — өмір.",
  ph:"Бұл қазіргі мен. 5 курс химиядан кейін", vh:"«Біз күліп, алда бүкіл өмір бар деп ойладық»", snd:"🔊 Дыбыспен көру", hist:"Маған не болды",
  t1h:"Былтырғы жаз", t1:"Анам қайтыс болды. Мен жай ғана күйзелістен шаршадым деп ойладым.",
@@ -502,8 +539,10 @@ function bank(key){
 }
 $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ bank(el.dataset.bank); }); });
 /* выбор суммы + Kaspi Pay (Вариант B: ссылка без суммы, сумму вводят в Kaspi) */
+function cardLogoFail(img,letter,color){ var sp=document.createElement("span"); sp.className="bic"; sp.style.background=color; sp.textContent=letter; img.replaceWith(sp); }
 function bankLogoFail(img,letter,cls){ var sp=document.createElement("span"); sp.className=cls; sp.textContent=letter; img.replaceWith(sp); }
-var selAmt = 5000;
+var selAmt = 2000;
+(function(){var T=new Date("2026-12-25T23:59:59+05:00").getTime();function p(n){return(n<10?"0":"")+n}function tk(){var t=T-Date.now();if(t<0)t=0;var d=Math.floor(t/86400000),h=Math.floor(t/3600000)%24,m=Math.floor(t/60000)%60,sec=Math.floor(t/1000)%60;var e=document.getElementById("cdD");if(!e)return;e.textContent=p(d);document.getElementById("cdH").textContent=p(h);document.getElementById("cdM").textContent=p(m);document.getElementById("cdS").textContent=p(sec);}tk();setInterval(tk,1000);})();
 (function(){
   var input = $("#amtInput");
   $$(".amt-b").forEach(function(b){
@@ -601,9 +640,6 @@ function applyData(d){
     $("#pplT").textContent = d.today > 0 ? L(" · " + d.today + " сегодня", " · бүгін " + d.today) : "";
     $("#ppl").style.display = "";
   }
-  if (d.donations && d.donations.length) {
-    startFeed(d.donations.filter(function(x){ return x.n || x.a; }));
-  }
   if (d.wishes && d.wishes.length) { WALL = d.wishes; renderWall(); }
 }
 if (API_URL) {
@@ -671,7 +707,7 @@ v.addEventListener("click", function(){ if (!v.muted) { v.paused ? v.play() : v.
 /* sticky CTA */
 if ("IntersectionObserver" in window) {
   var sticky = $("#sticky");
-  new IntersectionObserver(function(es){ es.forEach(function(e){ sticky.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe($(".banks"));
+  new IntersectionObserver(function(es){ es.forEach(function(e){ sticky.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe($(".cards"));
 }
 </script>
 </body>
