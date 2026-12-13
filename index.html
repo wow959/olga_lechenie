@@ -61,6 +61,7 @@ a{color:inherit}
 /* CTA */
 .cta{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;background:#F14635;color:#fff;font-weight:800;font-size:17px;padding:16px 14px;border-radius:16px;margin-top:14px;box-shadow:0 8px 20px rgba(241,70,53,.32);text-decoration:none}
 .cta .klogo{width:30px;height:30px;background:#fff;padding:4px;border-radius:9px}
+button.cta{border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 .cta-hint{text-align:center;font-size:12.5px;color:var(--mut);margin:8px 10px 0;line-height:1.4}
 .typ{text-align:center;font-size:13.5px;color:var(--ink);font-weight:600;margin:0 10px 10px}
 .typ b{color:var(--acc,#C0152B)}
@@ -244,12 +245,12 @@ img.miss{visibility:hidden}
 
     <p class="typ" data-i="typ">Чаще всего переводят <b>2 000 ₸</b></p>
 
-    <a class="cta" id="kaspiPay" href="https://pay.kaspi.kz/pay/15307681207765383466381625466688824663199" target="_blank" rel="noopener"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></a>
-    <p class="cta-hint" data-i="ctaHint">Если ссылка не открывается — переведите по номеру в кнопках ниже</p>
+    <button class="cta js-bank" type="button" id="kaspiPay" data-bank="kaspi"><img class="klogo" src="media/kaspi-logo.svg" alt="Kaspi" width="24" height="24"><span data-i="payBtn">Перевести через Kaspi</span></button>
+    <p class="cta-hint" data-i="ctaHint">Или переведите в Народный или Евразийский ниже</p>
     <div class="cards">
-      <button class="bank js-bank" data-bank="kaspi"><img class="ic" src="media/kaspi-logo.svg" alt="Kaspi"><div class="nm">Kaspi</div><div class="me" data-i="byNum">По номеру</div></button>
       <button class="bank js-bank" data-bank="halyk_num"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" onerror="cardLogoFail(this,'Н','#00A94F')"><div class="nm">Народный</div><div class="me" data-i="byNum">По номеру</div></button>
       <button class="bank js-bank" data-bank="halyk"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/9e/87/129e87fc-4b66-5064-9d02-fcc8a0491945/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg" alt="Halyk" onerror="cardLogoFail(this,'Н','#00A94F')"><div class="nm">Народный</div><div class="me" data-i="byCard">По карте</div></button>
+      <button class="bank js-bank" data-bank="eurasian_num"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" onerror="cardLogoFail(this,'Е','#111')"><div class="nm">Евразийский</div><div class="me" data-i="byNum">По номеру</div></button>
       <button class="bank js-bank" data-bank="eurasian"><img class="ic" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/4a/bf/c54abff4-8295-4c64-08eb-187b78191d1f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/120x120bb.jpg" alt="Еуразиялық" onerror="cardLogoFail(this,'Е','#111')"><div class="nm">Евразийский</div><div class="me" data-i="byCard">По карте</div></button>
     </div>
     <p class="sub" data-i="sub">Получатель: <b>Ольга В.</b> · +7 705 473 31 53</p>
@@ -404,6 +405,13 @@ var BANKS = {
             "Введите сумму и подтвердите"],
     btn: "", ios: "", android: ""
   },
+  eurasian_num: {
+    title: "Номер скопирован", copy: PHONE, show: "+7 705 473 31 53",
+    steps: ["Откройте приложение Евразийского банка → <b>Переводы → По номеру телефона</b>",
+            "Вставьте номер — получатель <b>Ольга В.</b>",
+            "Введите сумму (чаще всего — <b>2 000 ₸</b>) и подтвердите"],
+    btn: "", ios: "", android: ""
+  },
   eurasian: {
     title: "Номер карты Евразийского скопирован", copy: "5336420002630568", show: "5336 4200 0263 0568",
     steps: ["Откройте приложение Евразийского банка → <b>Переводы → На карту</b>",
@@ -425,7 +433,7 @@ var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
  cdLbl:"25 желтоқсанға дейін емделуге төлем енгізу қажет", cdSub:"Әр күн маңызды — үлгеруге көмектесіңіз", cdDd:"күн", cdHh:"сағат", cdMm:"мин", cdSs:"сек", byNum:"Нөмір бойынша", byCard:"Карта бойынша",
- ctaHint:"Сілтеме ашылмаса — төмендегі нөмір бойынша аударыңыз",
+ ctaHint:"Немесе төмендегі Халық не Еуразиялық арқылы аударыңыз",
  amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
  h1:"Менің атым Ольга, 39 жастамын. 12 жасар қызым үшін өмір сүргім келеді",
@@ -554,11 +562,6 @@ var selAmt = 2000;
     });
   });
   if (input) input.addEventListener("input", function(){ selAmt = parseInt(input.value,10)||0; });
-  var pay = $("#kaspiPay");
-  if (pay) pay.addEventListener("click", function(){
-    trackOnce("Lead", {content_name:"kaspipay"});
-    if (selAmt && selAmt > 0) toast(L("Введите " + fmt(selAmt) + " ₸ в приложении Kaspi", fmt(selAmt) + " ₸ соманы Kaspi қолданбасында енгізіңіз"));
-  });
 })();
 $$(".js-pick").forEach(function(el){ el.addEventListener("click", function(){ show("s0"); }); });
 $("#openApp").addEventListener("click", function(){ if (cur) copy(BANKS[cur].copy); });
