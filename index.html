@@ -222,7 +222,7 @@ img.miss{visibility:hidden}
       <div class="left"><span data-i="left">Осталось: <b id="left">—</b></span><span id="pct" style="color:var(--mut)"></span></div>
       <div class="ppl" id="ppl" style="display:none"><span class="pulse"></span><span data-i="ppl">Уже помогли <b id="pplN"></b><span id="pplT"></span></span></div>
       <div class="cd">
-        <div class="cd-lbl"><span class="bl"></span><span data-i="cdLbl">До 25 декабря нужно внести оплату за лечение</span></div>
+        <div class="cd-lbl"><span class="bl"></span><span data-i="cdLbl">До 31 декабря нужно внести оплату за лечение</span></div>
         <div class="cd-row">
           <div class="u"><div class="n" id="cdD">00</div><div class="c" data-i="cdDd">дней</div></div>
           <div class="u"><div class="n" id="cdH">00</div><div class="c" data-i="cdHh">часов</div></div>
@@ -432,7 +432,7 @@ var BANKS = {
 var LANG = (/^\/kz\/?$/i.test(location.pathname) || /[?&]lang=kz/i.test(location.search)) ? "kz" : "ru";
 function L(ru, kz){ return LANG === "kz" ? kz : ru; }
 var KZ_TEXT = {
- cdLbl:"25 желтоқсанға дейін емделуге төлем енгізу қажет", cdSub:"Әр күн маңызды — үлгеруге көмектесіңіз", cdDd:"күн", cdHh:"сағат", cdMm:"мин", cdSs:"сек", byNum:"Нөмір бойынша", byCard:"Карта бойынша",
+ cdLbl:"31 желтоқсанға дейін емделуге төлем енгізу қажет", cdSub:"Әр күн маңызды — үлгеруге көмектесіңіз", cdDd:"күн", cdHh:"сағат", cdMm:"мин", cdSs:"сек", byNum:"Нөмір бойынша", byCard:"Карта бойынша",
  ctaHint:"Немесе төмендегі Халық не Еуразиялық арқылы аударыңыз",
  amtH:"Соманы таңдаңыз:", pop:"Жиі", amtOther:"Басқа сома", payBtn:"Kaspi арқылы аудару", kaspiGoldBtn:"Kaspi Gold",
  urg:"Шұғыл жинау · Түркияда ем", fb:"Жұмыста", fn:"Қызыммен", tag:"Қан обыры · ЖМЛ",
@@ -550,7 +550,7 @@ $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ ba
 function cardLogoFail(img,letter,color){ var sp=document.createElement("span"); sp.className="bic"; sp.style.background=color; sp.textContent=letter; img.replaceWith(sp); }
 function bankLogoFail(img,letter,cls){ var sp=document.createElement("span"); sp.className=cls; sp.textContent=letter; img.replaceWith(sp); }
 var selAmt = 2000;
-(function(){var T=new Date("2026-12-25T23:59:59+05:00").getTime();function p(n){return(n<10?"0":"")+n}function tk(){var t=T-Date.now();if(t<0)t=0;var d=Math.floor(t/86400000),h=Math.floor(t/3600000)%24,m=Math.floor(t/60000)%60,sec=Math.floor(t/1000)%60;var e=document.getElementById("cdD");if(!e)return;e.textContent=p(d);document.getElementById("cdH").textContent=p(h);document.getElementById("cdM").textContent=p(m);document.getElementById("cdS").textContent=p(sec);}tk();setInterval(tk,1000);})();
+(function(){var T=new Date("2026-12-31T23:59:59+05:00").getTime();function p(n){return(n<10?"0":"")+n}function tk(){var t=T-Date.now();if(t<0)t=0;var d=Math.floor(t/86400000),h=Math.floor(t/3600000)%24,m=Math.floor(t/60000)%60,sec=Math.floor(t/1000)%60;var e=document.getElementById("cdD");if(!e)return;e.textContent=p(d);document.getElementById("cdH").textContent=p(h);document.getElementById("cdM").textContent=p(m);document.getElementById("cdS").textContent=p(sec);}tk();setInterval(tk,1000);})();
 (function(){
   var input = $("#amtInput");
   $$(".amt-b").forEach(function(b){
