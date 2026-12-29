@@ -490,8 +490,8 @@ function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "
 /* pixel */
 if (PIXEL_IDS.length || LEAD_PX) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  PIXEL_IDS.forEach(function(id){ fbq('init', id); });
-  if (LEAD_PX) { try { fbq('init', LEAD_PX); } catch(e){} }
+  PIXEL_IDS.forEach(function(id){ fbq('set', 'autoConfig', false, id); fbq('init', id); });
+  if (LEAD_PX) { try { fbq('set', 'autoConfig', false, LEAD_PX); fbq('init', LEAD_PX); } catch(e){} }
   fbq('track', 'PageView');
 }
 function track(ev, data){ /* события с кнопок отключены — настраиваются вручную в Events Manager */ }
