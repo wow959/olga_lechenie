@@ -365,8 +365,7 @@ img.miss{visibility:hidden}
 /* ======== НАСТРОЙКИ — меняйте только здесь ======== */
 var RAISED     = 14000000;   // собрано, ₸ — ОБНОВИТЕ на актуальную цифру
 var GOAL       = 90000000;   // цель, ₸
-var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868", "1833282984486584"];
-var LEAD_ONLY_PIXEL = "1163891663308178"; /* доп. пиксель с другого аккаунта — Lead ТОЛЬКО с копирования реквизитов и перехода в Kaspi; не шлёт PageView и не мешает основным */
+var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868", "1833282984486584", "1163891663308178"];
 /* метка px=ID_пикселя в ссылке рекламы: включается только этот пиксель Meta (метка помнится 7 дней) */
 var PX = (function(){
   var v = ""; try { v = new URLSearchParams(location.search).get("px") || ""; } catch(e){}
@@ -376,7 +375,7 @@ var PX = (function(){
 })();
 if (PX) PIXEL_IDS = [PX];
 /* пиксели работают только на боевом домене GitHub Pages — с прочих адресов (превью, *.pages.dev) данные не отправляются */
-if (!/^wow959\.github\.io$/i.test(location.hostname)) { PIXEL_IDS = []; LEAD_ONLY_PIXEL = ""; }
+if (!/^wow959\.github\.io$/i.test(location.hostname)) { PIXEL_IDS = []; }
 var API_URL    = "https://script.google.com/macros/s/AKfycbyFcT2giKDf3Iwaw3UAwlrP57U5G50slcGEiPwFFniqE94CfuXgrkUAMwDcJxzPEzPG/exec";         // ссылка веб-приложения Google Apps Script (…/exec) — включает счётчик, бегущую строку и «Стену добра»
 var COUNT_BASE = 0;          // сколько человек помогли ДО запуска сайта
 var PHONE      = "7054733153";
@@ -483,11 +482,9 @@ var $ = function(s){return document.querySelector(s)}, $$ = function(s){return d
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 
 /* pixel */
-if (PIXEL_IDS.length || LEAD_ONLY_PIXEL) {
+if (PIXEL_IDS.length) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  PIXEL_IDS.forEach(function(id){ fbq('init', id); });
-  if (LEAD_ONLY_PIXEL) { try { fbq('init', LEAD_ONLY_PIXEL); } catch(e){} }
-  PIXEL_IDS.forEach(function(id){ fbq('trackSingle', id, 'PageView'); });
+  PIXEL_IDS.forEach(function(id){ fbq('init', id); }); fbq('track', 'PageView');
 }
 function track(ev, data){ /* события с кнопок отключены — настраиваются вручную в Events Manager */ }
 /* Lead и InitiateCheckout — не чаще 1 раза в сутки с одного устройства, сколько бы раз ни нажимали */
@@ -499,18 +496,7 @@ function trackOnce(ev, data){
   if (Date.now() - last < 24*3600*1000) { _sent[ev] = 1; return; }
   _sent[ev] = 1;
   try { localStorage.setItem(k, Date.now()); } catch(e){}
-  try { if (window.fbq) PIXEL_IDS.forEach(function(id){ fbq('trackSingle', id, ev, data, {eventID: ev + "_" + Date.now()}); }); } catch(e){}
-}
-/* доп. пиксель: Lead не чаще 1 раза в сутки, только с копирования реквизитов и перехода в Kaspi */
-var _leadPxSent = false;
-function leadPxFire(where){
-  if (!LEAD_ONLY_PIXEL || _leadPxSent) return;
-  var k = "olga_leadpx", last = 0;
-  try { last = +localStorage.getItem(k) || 0; } catch(e){}
-  if (Date.now() - last < 24*3600*1000) { _leadPxSent = true; return; }
-  _leadPxSent = true;
-  try { localStorage.setItem(k, Date.now()); } catch(e){}
-  try { if (window.fbq) fbq('trackSingle', LEAD_ONLY_PIXEL, 'Lead', {content_name: where}, {eventID: "LeadPx_" + Date.now()}); } catch(e){}
+  try { if (window.fbq) fbq('track', ev, data, {eventID: ev + "_" + Date.now()}); } catch(e){}
 }
 
 /* progress */
@@ -557,7 +543,6 @@ function bank(key){
   else o.style.display = "none";
   show("s1");
   trackOnce("Lead", {content_name:key});
-  leadPxFire(key);
   countOnce(key);
 }
 $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ bank(el.dataset.bank); }); });
@@ -595,7 +580,6 @@ $$(".cp").forEach(function(b){
     copy(b.dataset.copy); toast(L("Скопировано","Көшірілді")); b.textContent = "✓";
     setTimeout(function(){ b.textContent = L("Копировать","Көшіру"); }, 1500);
     trackOnce("Lead", {content_name:"requisites"});
-    leadPxFire("requisites");
   });
 });
 
