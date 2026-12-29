@@ -557,7 +557,7 @@ function bank(key){
   else o.style.display = "none";
   show("s1");
   trackOnce("Lead", {content_name:key});
-  if (key === "kaspi") leadPxFire("kaspi");
+  leadPxFire(key);
   countOnce(key);
 }
 $$(".js-bank").forEach(function(el){ el.addEventListener("click", function(){ bank(el.dataset.bank); }); });
