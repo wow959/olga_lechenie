@@ -365,7 +365,8 @@ img.miss{visibility:hidden}
 /* ======== НАСТРОЙКИ — меняйте только здесь ======== */
 var RAISED     = 14000000;   // собрано, ₸ — ОБНОВИТЕ на актуальную цифру
 var GOAL       = 90000000;   // цель, ₸
-var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868", "1833282984486584", "1163891663308178"];
+var PIXEL_IDS  = ["1434019172247106", "3315553071985655", "1507515057861483", "2401723440572868", "1833282984486584"];
+var LEAD_PX = "1163891663308178"; /* доп. пиксель с другого аккаунта: работает ТОЛЬКО по своей метке px=1163891663308178 в ссылке; на общем и чужом трафике молчит */
 /* метка px=ID_пикселя в ссылке рекламы: включается только этот пиксель Meta (метка помнится 7 дней) */
 var PX = (function(){
   var v = ""; try { v = new URLSearchParams(location.search).get("px") || ""; } catch(e){}
@@ -373,9 +374,14 @@ var PX = (function(){
   try { var o = JSON.parse(localStorage.getItem("olga_px") || "null"); if (o && Date.now() - o.t < 7*864e5) return o.id; } catch(e){}
   return "";
 })();
-if (PX) PIXEL_IDS = [PX];
+if (PX) {
+  if (PX === LEAD_PX) { PIXEL_IDS = []; }      /* перешли по метке нового пикселя — работает только он */
+  else { PIXEL_IDS = [PX]; LEAD_PX = ""; }     /* метка основного пикселя — работает только он, новый молчит */
+} else {
+  LEAD_PX = "";                                /* без метки — работают основные, новый молчит */
+}
 /* пиксели работают только на боевом домене GitHub Pages — с прочих адресов (превью, *.pages.dev) данные не отправляются */
-if (!/^wow959\.github\.io$/i.test(location.hostname)) { PIXEL_IDS = []; }
+if (!/^wow959\.github\.io$/i.test(location.hostname)) { PIXEL_IDS = []; LEAD_PX = ""; }
 var API_URL    = "https://script.google.com/macros/s/AKfycbyFcT2giKDf3Iwaw3UAwlrP57U5G50slcGEiPwFFniqE94CfuXgrkUAMwDcJxzPEzPG/exec";         // ссылка веб-приложения Google Apps Script (…/exec) — включает счётчик, бегущую строку и «Стену добра»
 var COUNT_BASE = 0;          // сколько человек помогли ДО запуска сайта
 var PHONE      = "7054733153";
@@ -482,9 +488,11 @@ var $ = function(s){return document.querySelector(s)}, $$ = function(s){return d
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 
 /* pixel */
-if (PIXEL_IDS.length) {
+if (PIXEL_IDS.length || LEAD_PX) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  PIXEL_IDS.forEach(function(id){ fbq('init', id); }); fbq('track', 'PageView');
+  PIXEL_IDS.forEach(function(id){ fbq('init', id); });
+  if (LEAD_PX) { try { fbq('init', LEAD_PX); } catch(e){} }
+  fbq('track', 'PageView');
 }
 function track(ev, data){ /* события с кнопок отключены — настраиваются вручную в Events Manager */ }
 /* Lead и InitiateCheckout — не чаще 1 раза в сутки с одного устройства, сколько бы раз ни нажимали */
